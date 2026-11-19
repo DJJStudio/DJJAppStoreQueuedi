@@ -188,51 +188,21 @@
             <p class="slogan">แอปจัดการคิวและสั่งอาหารสำหรับร้านสตรีทฟู้ด</p>
             
             <ul class="features-list">
-                <li>เลือกพิมพ์หรือไม่พิมพ์บัตรคิวได้</li>
-                <li>มีระบบเสียงเรียกคิวอัตโนมัติ</li>
-                <li>จัดการเมนูและรับออเดอร์ผ่านแอปได้ทันที</li>
-                <li>ซิงค์ข้อมูลเรียลไทม์หลายเครื่องผ่าน Shop Code เดียวกัน</li>
-                <li>มีโหมดห้องครัวแสดงรายการที่ต้องทำ</li>
+                <li>รับออเดอร์ พิมพ์บัตรคิว และเรียกคิวพร้อมเสียง</li>
+                <li>หน้าครัวติ๊กทีละจาน กดเสร็จแล้วเรียกคิวทันที</li>
+                <li>เปิดบิลโต๊ะ และแยกออเดอร์ Delivery</li>
+                <li>คิดเงินทอน ขึ้น QR พร้อมเพย์พร้อมยอด แยกบิลได้</li>
+                <li>สรุปยอด ออกรายงาน PDF / Excel</li>
+                <li>ใช้หลายเครื่องในร้านผ่านรหัสร้านเดียวกัน</li>
             </ul>
 
-            <div class="price-tag">ใช้ฟรี 30 วันแรก ค่าบริการ 99 บาท ต่อ 30 วัน ต่อเครื่อง</div>
+            <div class="price-tag">ใช้ฟรี ดาวน์โหลดได้ที่ Google Play</div>
 
-            <div class="version-info" id="versionBox" style="display:none;">
-                <p><strong>เวอร์ชั่นล่าสุด:</strong> <span id="vName"></span></p>
-                <p><strong>อัพเดทล่าสุด:</strong> <span id="changelog"></span></p>
-            </div>
-
-            <p id="loadingText" class="loading">กำลังตรวจสอบเวอร์ชั่นล่าสุด...</p>
-            <a id="downloadBtn" href="#" class="cta-button" style="display:none;">ดาวน์โหลดไฟล์ APK</a>
+            <a href="https://play.google.com/store/apps/details?id=com.djjstudio.queuedi" class="cta-button">ดาวน์โหลดบน Google Play</a>
         </div>
     </div>
 
-<script>
-        // ใช้ URL ของ GAS ที่เติม ?api=check
-        const gasUrl = "https://script.google.com/macros/s/AKfycbwd9Alb_tNf_VPq3wPW7rgAnrd3jEdgDX5V3v_dQQFPQjM1Pn1mpaP2ncI2V2B8_jcTTA/exec?api=check";
 
-        fetch(gasUrl)
-            .then(response => response.json())
-            .then(data => {
-                document.getElementById('loadingText').style.display = "none";
-                
-                if(data && data.versionName) {
-                    document.getElementById('vName').innerText = data.versionName;
-                    document.getElementById('changelog').innerText = data.changelog;
-                    document.getElementById('downloadBtn').href = data.apkUrl;
-                    
-                    document.getElementById('versionBox').style.display = "block";
-                    document.getElementById('downloadBtn').style.display = "block";
-                } else {
-                    document.getElementById('loadingText').innerText = "ยังไม่มีไฟล์ให้ดาวน์โหลดในขณะนี้";
-                    document.getElementById('loadingText').style.display = "block";
-                }
-            })
-            .catch(error => {
-                document.getElementById('loadingText').innerText = "เกิดข้อผิดพลาดในการดึงข้อมูล";
-                console.error("Error fetching data:", error);
-            });
-    </script>
 
 </body>
 </html>
