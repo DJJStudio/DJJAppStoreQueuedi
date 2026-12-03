@@ -18,12 +18,13 @@
 <body>
 
 <h1>นโยบายความเป็นส่วนตัว – Queuedi</h1>
-<p class="muted">มีผลตั้งแต่ 22 ตุลาคม 2026 · ผู้พัฒนา: DJJ Studio</p>
+<p class="muted">มีผลตั้งแต่ 22 ตุลาคม 2026 · ปรับปรุงล่าสุด 3 ธันวาคม 2026 · ผู้พัฒนา: DJJ Studio</p>
 
 <p>Queuedi เป็นแอปรับออเดอร์ พิมพ์บัตรคิว และเรียกคิวสำหรับร้านอาหาร หน้านี้อธิบายว่าแอปเก็บข้อมูลอะไร เอาไปทำอะไร และคุณควบคุมอะไรได้บ้าง</p>
 
 <h2>1. ข้อมูลที่อยู่ในเครื่องคุณเท่านั้น</h2>
-<p>ชื่อร้าน เบอร์โทร โลโก้ เมนู ยอดขาย และการตั้งค่าเครื่องพิมพ์ เก็บในเครื่องของคุณ ไม่ได้ส่งไปที่ไหน เว้นแต่คุณเปิดใช้ "ใช้หลายเครื่อง" (ข้อ 2) หรือสำรองข้อมูลเป็นไฟล์เอง</p>
+<p>ชื่อร้าน เบอร์โทร โลโก้ รูปเมนู เมนู ยอดขาย การรับเงิน (เงินสด/โอน) และการตั้งค่าเครื่องพิมพ์ เก็บในเครื่องของคุณ ไม่ได้ส่งไปที่ไหน เว้นแต่คุณเปิดใช้ "ใช้หลายเครื่อง" (ข้อ 2) หรือสำรองข้อมูลเป็นไฟล์เอง</p>
+<p>รูปสลิปโอนเงินที่คุณถ่ายหรือเลือกในแอป เก็บในเครื่องนี้เท่านั้น และแอปลบให้เองเมื่อเก่ากว่า 3 เดือน</p>
 
 <h2>2. ใช้หลายเครื่อง (ถ้าเปิดใช้)</h2>
 <p>เมื่อสร้างหรือเข้าร้าน แอปเก็บข้อมูลต่อไปนี้ใน Google Firebase เพื่อให้ทุกเครื่องในร้านเห็นข้อมูลตรงกัน:</p>
@@ -31,45 +32,60 @@
   <li>รหัสผู้ใช้แบบสุ่มที่ไม่ระบุตัวตน (Firebase Anonymous Authentication)</li>
   <li>ชื่อร้าน รายการเมนู สต็อก และรายการออเดอร์/คิวของร้าน</li>
   <li>รุ่นของอุปกรณ์ที่เข้าร้าน (เพื่อให้เจ้าของร้านเห็นว่ามีเครื่องไหนบ้าง)</li>
+  <li>เลขพร้อมเพย์ ชื่อบัญชี และข้อความใน QR ร้านค้าที่เจ้าของร้านตั้งไว้ (เพื่อให้ทุกเครื่องขึ้น QR รับเงินได้)</li>
 </ul>
 <p>เฉพาะเครื่องที่เป็นสมาชิกร้าน (เข้าด้วย PIN) เท่านั้นที่อ่านข้อมูลร้านได้</p>
 
-<h2>3. โฆษณา</h2>
+<h2>3. เสียงเงินเข้า (ถ้าเปิดใช้)</h2>
+<p>ถ้าคุณเปิด "เสียงเงินเข้า" และอนุญาตสิทธิ์อ่านการแจ้งเตือนในการตั้งค่า Android แอปจะอ่านการแจ้งเตือน <b>เฉพาะจากแอปธนาคารหรือวอลเล็ตที่คุณเลือก</b> เพื่อเอายอดเงินเข้ามาพูดออกเสียง</p>
+<ul>
+  <li>แอปเก็บแค่ยอดเงิน เวลา และชื่อแอปธนาคาร ไว้ในเครื่องนี้ 90 วัน ไม่เก็บข้อความแจ้งเตือน (เช่น ชื่อผู้โอนหรือเลขบัญชี)</li>
+  <li>ไม่อ่าน OTP รหัสผ่าน ข้อความส่วนตัว หรือการแจ้งเตือนของแอปอื่นที่คุณไม่ได้เลือก</li>
+  <li>ข้อมูลนี้ไม่ถูกส่งออกจากเครื่อง</li>
+  <li>ปิดได้ทุกเมื่อ ที่หน้าตั้งค่าในแอป หรือถอนสิทธิ์ในการตั้งค่า Android</li>
+</ul>
+<p>แอปไม่ได้เชื่อมต่อกับระบบของธนาคารใด และไม่ทำธุรกรรมการเงินแทนคุณ</p>
+
+<h2>4. โฆษณา</h2>
 <p>แอปแสดงโฆษณาผ่าน Google AdMob ซึ่งอาจเก็บรหัสโฆษณาของอุปกรณ์ ข้อมูลอุปกรณ์ และตำแหน่งโดยประมาณจาก IP เพื่อแสดงและวัดผลโฆษณา ในบางประเทศแอปจะขอความยินยอมก่อน และคุณเปลี่ยนการตั้งค่าได้ที่ ตั้งค่า → ตั้งค่าความยินยอมโฆษณา
 ดูรายละเอียดได้ที่ <a href="https://policies.google.com/technologies/partner-sites">วิธีที่ Google ใช้ข้อมูล</a></p>
 
-<h2>4. การซื้อเพื่อเอาโฆษณาออก</h2>
+<h2>5. การซื้อเพื่อเอาโฆษณาออก</h2>
 <p>การชำระเงินทำผ่าน Google Play ทั้งหมด แอปไม่เห็นและไม่เก็บข้อมูลบัตรหรือข้อมูลการชำระเงินของคุณ</p>
 
-<h2>5. ข้อเสนอแนะ</h2>
+<h2>6. ข้อเสนอแนะ</h2>
 <p>ถ้าคุณส่งข้อเสนอแนะจากในแอป ข้อความที่คุณพิมพ์ เวอร์ชันแอป และรหัสผู้ใช้แบบสุ่ม จะถูกส่งให้ทีมผู้พัฒนาผ่าน Google Apps Script และ Discord เพื่อใช้ปรับปรุงแอปเท่านั้น</p>
 
-<h2>6. สิทธิ์ที่แอปขอ</h2>
+<h2>7. สิทธิ์ที่แอปขอ</h2>
 <ul>
   <li><b>บลูทูธ</b> – เชื่อมต่อเครื่องพิมพ์ใบเสร็จ แอปไม่ได้ใช้บลูทูธหาตำแหน่งของคุณ</li>
   <li><b>อินเทอร์เน็ต</b> – ใช้หลายเครื่อง โฆษณา และการซื้อ</li>
+  <li><b>การแจ้งเตือน</b> – แจ้งเตือนก่อนรูปสลิปเก่าถูกลบ</li>
+  <li><b>อ่านการแจ้งเตือน</b> – เฉพาะเมื่อเปิด "เสียงเงินเข้า" (ข้อ 3)</li>
 </ul>
+<p>แอปไม่ได้ขอสิทธิ์กล้อง ตอนถ่ายรูปเมนู สลิป หรือ QR ร้านค้า แอปจะเปิดแอปกล้องของเครื่องให้คุณถ่ายเอง</p>
 
-<h2>7. การลบข้อมูล</h2>
+<h2>8. การลบข้อมูล</h2>
 <p>ลบข้อมูลในเครื่องได้โดยถอนการติดตั้งแอป หรือ ตั้งค่าระบบ → แอป → Queuedi → ล้างข้อมูล
 ถ้าต้องการลบข้อมูลร้านบน Firebase ติดต่อเราตามอีเมลด้านล่างพร้อมรหัสร้าน เราจะลบให้ภายใน 30 วัน</p>
 
-<h2>8. เด็ก</h2>
+<h2>9. เด็ก</h2>
 <p>แอปนี้ทำมาสำหรับร้านค้า ไม่ได้ออกแบบให้เด็กอายุต่ำกว่า 13 ปีใช้</p>
 
-<h2>9. ติดต่อ</h2>
+<h2>10. ติดต่อ</h2>
 <p>อีเมล: <a href="mailto:opas.ad@gmail.com">opas.ad@gmail.com</a></p>
 
 <hr>
 
 <h1>Privacy Policy – Queuedi (English)</h1>
-<p class="muted">Effective 22 October 2026 · Developer: DJJ Studio</p>
-<p><b>Local data.</b> Store details, menus, sales and printer settings stay on your device unless you turn on multi-device mode or export a backup file yourself.</p>
-<p><b>Multi-device mode (optional).</b> We store an anonymous user ID (Firebase Anonymous Authentication), the shop name, menus, stock, orders/queues and the device model in Google Firebase so devices in the same shop stay in sync. Only devices that joined the shop with its PIN can read it.</p>
+<p class="muted">Effective 22 October 2026 · Last updated 3 December 2026 · Developer: DJJ Studio</p>
+<p><b>Local data.</b> Store details, menu photos, menus, sales, payments received and printer settings stay on your device unless you turn on multi-device mode or export a backup file yourself. Transfer slip photos stay on this device only and are deleted automatically after 3 months.</p>
+<p><b>Multi-device mode (optional).</b> We store an anonymous user ID (Firebase Anonymous Authentication), the shop name, menus, stock, orders/queues, the device model, and the PromptPay ID, account name and shop QR text set by the owner in Google Firebase so devices in the same shop stay in sync. Only devices that joined the shop with its PIN can read it.</p>
+<p><b>Money-in voice (optional).</b> If you turn it on and grant notification access in Android settings, the app reads notifications only from the banking or wallet apps you pick, to speak the incoming amount. It keeps only the amount, time and bank app name on this device for 90 days, never the notification text, never reads OTPs, passwords, private messages or other apps' notifications, and sends none of it off the device. You can turn it off any time in the app or revoke access in Android settings. The app does not connect to any bank and never makes transactions.</p>
 <p><b>Ads.</b> The app shows ads via Google AdMob, which may collect the advertising ID, device information and approximate location from IP to serve and measure ads. Where required, the app asks for consent, which you can change in Settings.</p>
 <p><b>Purchases.</b> The "remove ads" purchase is processed entirely by Google Play. We never see your payment details.</p>
 <p><b>Feedback.</b> If you send feedback, your message, app version and anonymous ID are forwarded to the developer via Google Apps Script and Discord, only to improve the app.</p>
-<p><b>Permissions.</b> Bluetooth is used only to connect to receipt printers, never for location. Internet is used for multi-device mode, ads and purchases.</p>
+<p><b>Permissions.</b> Bluetooth is used only to connect to receipt printers, never for location. Internet is used for multi-device mode, ads and purchases. The app does not request camera permission; photos are taken with your phone's camera app. Notifications warn you before old slips are deleted. Notification access is used only for money-in voice.</p>
 <p><b>Deletion.</b> Uninstall the app or clear its data to remove local data. To delete shop data from Firebase, email us with your shop code; we will delete it within 30 days.</p>
 <p><b>Children.</b> The app is intended for businesses and is not directed at children under 13.</p>
 <p><b>Contact:</b> <a href="mailto:opas.ad@gmail.com">opas.ad@gmail.com</a></p>
